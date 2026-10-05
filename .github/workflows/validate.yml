@@ -12,8 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-      - run: npm install -g @anthropic-ai/claude-code
-      - run: claude plugin validate .
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate manifests
+        run: claude plugin validate .
+
+      - name: Validate frontmatters
+        run: |
+          for f in skills/*/SKILL.md; do
+            yq --front-matter=extract -e '.name and .description' "$f"
+          done
