@@ -2,7 +2,7 @@
 
 A Claude Code plugin and skill to enforce the API versioning policy.
 
-See [check-api-compatibility](skills/check-api-compatibility/README.md) for details.
+See [check-api-compatibility](skills/check-api-compatibility/SKILL.md) for details.
 
 ## Local
 
@@ -32,14 +32,4 @@ Add `--runs 1 --ablation none` for a quick single run without the no-plugin base
 
 ```bash
 docker build -t hrytsenko/api-versioning docker/
-```
-
-**Run skill (CI):**
-
-```bash
-docker run \
-  -e ANTHROPIC_API_KEY=<your-api-key> \
-  -e PROJECT_REPO=<your-repo> \
-  -e SPEC_FILE=<your-spec> \
-  hrytsenko/api-versioning
 ```
