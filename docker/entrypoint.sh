@@ -17,7 +17,7 @@ claude plugin install api-versioning@claude-api-versioning
 
 echo "==> Running skill"
 cd /workspace/project
-OUTPUT=$(claude -p "/api-versioning:check-api-compatibility log $SPEC_FILE" \
+OUTPUT=$(claude -p "/api-versioning:check-api-compatibility previous: $SPEC_FILE before the latest commit that changed it, current: $SPEC_FILE at HEAD" \
     --model "$ANTHROPIC_MODEL" \
     --allowedTools "Read,Bash" \
     2>&1)

@@ -16,7 +16,14 @@ See [check-api-compatibility](skills/check-api-compatibility/SKILL.md) for detai
 **Run skill (CLI):**
 
 ```
-/api-versioning:check-api-compatibility head <spec-file>
+/api-versioning:check-api-compatibility <previous> <current>
+```
+
+Each version is a file on disk or a file at a commit, branch, or tag, for example:
+
+```
+/api-versioning:check-api-compatibility openapi.yaml at HEAD, openapi.yaml on disk
+/api-versioning:check-api-compatibility openapi.yaml at the merge base with main, openapi.yaml at HEAD
 ```
 
 **Run evals:**

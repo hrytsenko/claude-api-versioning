@@ -5,4 +5,4 @@ max_turns: 15
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Check API compatibility in diff mode and verify the version bump: new.yaml is the new spec, old.yaml is the old one.
+Check API compatibility and verify the version bump: old.yaml is the previous version of the spec, new.yaml is the current one.
