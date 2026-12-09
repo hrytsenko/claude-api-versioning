@@ -40,7 +40,7 @@ Each version is a file on disk or a file at a commit, branch, or tag, for exampl
 
 **Change policy:**
 
-The default policy is in [API_VERSIONING_POLICY.md](skills/check-api-compatibility/references/API_VERSIONING_POLICY.md): breaking changes require a major version bump, non-breaking changes a minor one.
+The default policy is in [DEFAULT_API_VERSIONING_POLICY.md](skills/check-api-compatibility/DEFAULT_API_VERSIONING_POLICY.md): breaking changes require a major version bump, non-breaking changes a minor one.
 To override it for a project, place an `API_VERSIONING_POLICY.md` file in the project root.
 
 ## Pipeline

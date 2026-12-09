@@ -4,6 +4,8 @@ This document defines what constitutes a breaking vs. non-breaking change to an 
 
 A breaking change requires a major version bump. A non-breaking requires a minor version bump.
 
+A field is a property of a request or response body schema. Documentation keys, such as `description`, are not fields.
+
 ## Breaking changes
 
 The following changes break compatibility and require bump of major version:
@@ -32,7 +34,7 @@ The following changes preserve compatibility but require bump of the minor versi
 The following changes do not affect compatibility and do not impact version, so they must be ignored:
 
 - Change contract metadata.
-- Add, edit, or remove comments or descriptions.
+- Add, edit, or remove comments or descriptions anywhere in the specification, such as in `info`, operations, parameters, or schemas.
 
 ## Versioning rules
 

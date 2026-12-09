@@ -12,8 +12,8 @@ Your only output should be the report produced in the final step, or the specifi
 
 ### Step 1 — Read policy
 
-Check whether `API_VERSIONING_POLICY.md` exists in the project root. If it does, use it as the policy.
-Otherwise fall back to `references/API_VERSIONING_POLICY.md` in this skill's base directory.
+Read `API_VERSIONING_POLICY.md` in the current working directory, which is the user's project root, not this skill's folder. If it exists, use it as the policy.
+Otherwise read the default policy `DEFAULT_API_VERSIONING_POLICY.md` at the skill folder. Do not look for the policy anywhere else.
 This is your authoritative definition of what constitutes a breaking vs. non-breaking change. Keep it in mind throughout.
 
 ### Step 2 — Obtain specifications
@@ -33,7 +33,7 @@ Do not count changes to `info.version` as a functional API change.
 
 ### Step 4 — Report results
 
-Classify each difference from Step 3 as breaking, non-breaking, or negligible per policy. Leave negligible changes out of the report and treat them as no change when choosing the verdict.
+Classify each difference from Step 3 as breaking, non-breaking, or negligible per policy. Check the negligible category first: a difference it covers is negligible even if it also looks like an addition or removal. Leave negligible changes out of the report and treat them as no change when choosing the verdict.
 
 Format each change as a bullet on one line: the operation name, a concise description of what changed, and the line number in the current specification where the change is located, e.g. `GET /books: added optional isbn query parameter (line 42)`.
 
@@ -43,7 +43,7 @@ Prepare the following inputs:
 
 **Non-breaking changes** — bullets for non-breaking changes. Write `None.` if there are none.
 
-**Version verdict line** — extract `info.version` from both specs as a `major.minor` string. Determine the required bump using the versioning rules from the policy. Compute the expected version. Choose the matching verdict line:
+**Version verdict line** — extract `info.version` from both specs as a `major.minor` string. Determine the required bump using the versioning rules from the policy. Compute the expected version and compare it with the current version: if they are equal, choose from lines 1–3; if they differ, choose from lines 4–6. Then choose the line that matches the detected changes:
 
 1. No changes, version unchanged: `✓ No changes — version unchanged (<old>).`
 2. Breaking changes, major bumped: `✓ Breaking changes — major version correctly updated (<old> → <new>).`
