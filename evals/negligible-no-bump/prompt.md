@@ -1,6 +1,6 @@
 ---
 description: Negligible changes, version unchanged
-model: claude-haiku-4-5
+model: claude-haiku-5-5
 max_turns: 15
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
