@@ -14,7 +14,7 @@ concurrency:
 jobs:
   audit-skills:
     name: Audit skills
-    uses: cisco-ai-defense/skill-scanner/.github/workflows/scan-skills.yml@f7824651ffeb9b89f7682ddd97d6fba8fe9c10b1 # 2.3.2
+    uses: cisco-ai-defense/skill-scanner/.github/workflows/scan-skills.yml@88da640e39d8620b49b31c36e2e45ad3ad8e9d08 # 2.3.3
     permissions:
       contents: read
       actions: read
